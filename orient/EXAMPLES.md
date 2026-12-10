@@ -118,6 +118,32 @@ This reads as ideation with no build shape yet. Want to talk it through first, o
 
 ---
 
+## Example 5 - informal concept + polysemic word -> inline `SME:` + `Open questions` choices (and omission on exact goal)
+
+**User (voice):**
+
+> ok three quick things today. first our nightly lead fetcher keeps getting blocked when the vendor rate limit hits, i want it to wait a little longer each retry instead of hammering it every second. second i wanna merge our duplicate company accounts between CRM and billing. third change the onboarding email sender name to Sam
+
+**orient:**
+
+```
+Goals (1 to 3)
+  1. Nightly lead fetcher - make retries wait longer after each rate-limit error instead of hammering every second
+     SME: exponential backoff (doubles the retry wait after each rate-limit error so the fetcher stops hammering the API every second)
+  2. CRM and billing company records - merge duplicate accounts
+  3. Onboarding email - change the sender name to Sam
+
+Open questions
+  - #2: "merge" - overwrite older records with one system of record, or build a golden record with field-level survivorship rules?
+
+  go -> lock this frame and start
+  ...or reply in plain words to adjust, answer questions, "look again", or "break goal N down".
+```
+
+_(Goal 1 closes a real terminology gap with the failure mode it prevents; Goal 2 routes the polyseme `"merge"` to `Open questions` with two SME options rather than guessing in `SME:`; Goal 3 is already exact so `SME:` is omitted.)_
+
+---
+
 ## Anti-example 1 - single scoped UI audit with filler naming 2 skills -> DO NOT orient
 
 **User (voice):**

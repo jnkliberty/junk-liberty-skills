@@ -75,7 +75,7 @@ The menu is one word: `go`. Plain words do the rest: corrections, "look again," 
 
 The skill runs in two stages.
 
-**Gate: mirror or skip.** Most messages should not get a frame. `orient` skips a single scoped task (even a long, rambling one), a bug fix, a how-to question, a pasted log, agent-to-agent traffic, and ordinary mid-session replies. It mirrors on a multi-goal dump, a mid-session pivot to new work, an explicit `/orient`, shapeless ideation, or a one-way door, even when the one-way door is the only task.
+**Gate: mirror or skip.** Most messages should not get a frame. `orient` skips a single scoped task (even a long, rambling one), a bug fix, a how-to question, a question about what a tool you already have could do, a pasted log, agent-to-agent traffic, and ordinary mid-session replies. It mirrors on a multi-goal dump, a mid-session pivot to new work, an explicit `/orient`, shapeless ideation, or a one-way door, even when the one-way door is the only task.
 
 **Frame: parse, render, stop.** The parse rules do the work:
 
@@ -84,6 +84,7 @@ The skill runs in two stages.
 - **Repetition outranks position.** The topic that comes back twice is the real priority, even phrased as an aside.
 - **No invented questions.** Open questions appear only for a real blocker, with the vague phrase quoted ("make the dashboard not suck"). A clear dump gets no questions.
 - **Empty sections disappear.** The frame stays under 20 lines, and `Steps` renders only for goals with 2+ actions.
+- **Expert terms, only where they help.** When you describe a known concept in casual words ("wait a little longer each retry"), the goal keeps your words and gets one `SME:` line with the real term ("exponential backoff"). A word with two technical meanings ("merge") becomes an open question with both options.
 - **Shapeless ideas get a conversation, not a plan.** If you don't know yet whether the idea is a product or a lead magnet, the frame says `(unclear)` and offers to talk it through.
 
 I tested the rules on 25 held-out prompts, 84 runs across Claude Code, Codex, and Antigravity. False triggers on prompts that should skip fell from 10 of 42 to 1 of 42, and it caught every prompt that should mirror.
