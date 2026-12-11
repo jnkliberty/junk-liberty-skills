@@ -69,7 +69,9 @@ Open questions
 
 The menu is one word: `go`. Plain words do the rest: corrections, "look again," and "break goal N down" work without special syntax. Most real replies were free text anyway.
 
-`grill <#>` appears only when a goal is a one-way door done now (a live send, money, secrets, going public, a binding commitment), a design-shaped build with several unmade design decisions, or a concrete standalone net-new product, offer, or greenfield system. Before opening design questions on new or high-stakes ideas, `grill <#>` runs a short Round 0: it checks local files (never market research), states the verb-first outcome and the strongest case to kill or shrink the idea, puts a higher-outcome version beside the lean version as an explicit choice, names 1 to 2 practitioner standards, and locks an external verification check. Then it interviews you in rounds until open decisions are settled.
+Use `grill <#>` on a flagged goal to test the idea before you commit. A Flag marks an irreversible action, a design with dependent decisions, or a new standalone product, offer or system. Choosing `go` skips the interview and preserves separate approvals.
+
+Round 0 checks local evidence and asks what would reverse the recommendation. It compares the lean approach with a higher outcome when the evidence supports proceeding. You can stop, reduce scope or change the premise. The interview ends with your confirmation of the decisions and how to test them. It does no market research.
 
 ### What's actually inside
 
@@ -87,7 +89,7 @@ The skill runs in two stages.
 - **Expert terms, only where they help.** When you describe a known concept in casual words ("wait a little longer each retry"), the goal keeps your words and gets one `SME:` line with the real term ("exponential backoff"). A word with two technical meanings ("merge") becomes an open question with both options.
 - **Shapeless ideas get a conversation, not a plan.** If you don't know yet whether the idea is a product or a lead magnet, the frame says `(unclear)` and offers to talk it through.
 
-I tested the rules on 25 held-out prompts plus 7 boundary cases (96 runs across Claude Code, Codex, and Antigravity). False triggers on prompts that should skip fell from 10 of 42 to 0 of 42, it caught 21 of 21 multi-topic dumps and 12 of 12 high-stakes `grill` cases, and it passed 3 of 3 on both a standalone greenfield build and a `"build a new"` feature addition on an existing dashboard.
+The original private routing test used 25 held-out prompts and 7 boundary cases across three runtimes. All 75 routing decisions met their targets. The checklist passed 19 of 21 times, including all six standalone product and existing feature cases. This test supplied the rules directly and ended before the interview.
 
 ### What's in the folder
 

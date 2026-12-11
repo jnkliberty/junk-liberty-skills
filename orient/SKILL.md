@@ -11,7 +11,7 @@ Orient runs in two stages: decide whether to mirror (**Gate**), then render a co
 
 ## Stage 1: Gate (mirror vs skip)
 
-Evaluate **Mirror** triggers first when irreversible risk applies; otherwise default to **Skip** on single tasks and routine mid-session turns.
+Check the whole message for **Mirror** triggers before **Skip**. Even after an acknowledgement, a second project or a new independent goal changes the scope. An ordinary reply about the same goal stays in **Skip**.
 
 - **Mirror** when any of these 5 triggers holds:
   1. **One-way door (mirrors even on a single scoped task):** executing an irreversible external action now (sending live outbound messages, spending or moving money, pushing live pricing or payment links to production, exposing secrets, flipping a private repo to public or open-source visibility now, or making a binding client or public commitment). Checking feasibility ("if possible") or sharing a private repo with one named collaborator does not trigger `Flag` + `grill`, though a message with 2+ distinct goals still mirrors under trigger 4.
@@ -30,10 +30,10 @@ Evaluate **Mirror** triggers first when irreversible risk applies; otherwise def
 1. **Asks vs hedges:** Commitment verbs ("I want", "can you", "fix") become goals. Hedges and deferrals ("at some point", "eventually", "we can do that later", "I wonder") go to **Not today** or **Open questions**, never to a goal.
 2. **Discuss vs build:** Discuss verbs ("talk about", "discuss") frame a goal as discussion or proposals only; park actual edits or builds in **Not today** so execution never crosses the discuss boundary.
 3. **Repetition outranks order:** A topic mentioned twice is the top priority even when raised mid-message.
-4. **Omit `Open questions` by default:** Add an open question only for a genuine blocker or broken transcription that would cause wrong work if guessed, quoting the vague phrase verbatim ("not suck", "complete redesign", "fresh signals"). When goals, focus, and sequence are clear, omit `Open questions` completely; never cross-examine clear words or invent detail questions.
+4. **Omit `Open questions` by default:** Add an open question only for a genuine blocker or broken transcription that would cause wrong work if guessed, quoting the vague phrase verbatim ("not suck", "complete redesign", "fresh signals"). When goals, focus, and sequence are clear, omit `Open questions` completely; never cross-examine clear words or invent detail questions. Resolve source vocabulary by reading the named source after confirmation. Leave routine organization to existing conventions. Ignore unrelated projects.
 5. **Flag + `grill <#>`:** Emit `Flag` and recommend `grill <#>` only when a goal meets Gate trigger 1 (one-way door), trigger 2 (design-shaped build with 2+ interdependent unmade design decisions), or trigger 3 (net-new product, offer, or greenfield system built from scratch); quote the concrete tell inside `Flag`. Do not flag routine setup, research, feasibility checks, reversible internal fixes, or edits/feature additions to existing systems.
 6. **Shapeless ideation:** When the dump is shapeless ideation with no concrete build shape yet, emit `1. (unclear)` with open questions and replace the `go` footer with a talk-it-through prompt (see `EXAMPLES.md` Example 4).
-7. **SME translation (conditional, inline):** Keep each numbered goal in the user's plain words; never overwrite their phrasing. When a goal uses informal wording for an established technical or domain concept that changes how an expert scopes or builds it, add one indented `SME:` line directly beneath that goal naming the exact term and what decision or failure mode it controls here. Cap at 1 to 2 new SME terms across the frame (hard max 3), at most one `SME:` line per goal. Omit `SME:` (and do not invent polyseme questions) when the user's wording is already exact, on read/ingest/discuss goals where the source itself defines the terms, on design-shaped goals whose choices belong in `grill`, or on `1. (unclear)` shapeless ideation. When a build or integration goal uses a casual word with two competing technical meanings that lead to different builds and context does not settle it (for example "migrate" or "dedupe"), quote it in `Open questions` with the two concrete SME options instead of guessing silently in `SME:`.
+7. **SME translation (conditional, inline):** Keep each numbered goal in the user's plain words; never overwrite their phrasing. When a goal uses informal wording for an established technical or domain concept that changes how an expert scopes or builds it, add one indented `SME:` line directly beneath that goal naming the exact term and what decision or failure mode it controls here. Cap at 1 to 2 new SME terms across the frame (hard max 3), at most one `SME:` line per goal. Omit `SME:` (and do not invent polyseme questions) when the user's wording is already exact, on read/ingest/discuss goals where the source itself defines the terms, on design-shaped goals whose choices belong in `grill`, or on `1. (unclear)` shapeless ideation. When a build or integration goal uses a casual word with two competing technical meanings that lead to different builds and context does not settle it (for example "migrate" or "dedupe"), quote it in `Open questions` with the two concrete SME options instead of guessing silently in `SME:`. Apply this independently to each goal. Never choose a data flow or storage design in a terminology note.
 
 ### Output shape (the entire turn)
 
@@ -58,25 +58,45 @@ Open questions (omit if empty)
 Flag (ONLY when a goal is a one-way door, design-shaped, or net-new greenfield build)
   - #<n>: <one-way door, design-shaped, or net-new build: quoted tell> -> recommend `grill <n>`
 
-  go        -> lock this frame and start
+  go        -> lock this frame and start [when flagged, add “without the interview”]
   grill <#> -> (show ONLY when Flag fired above) interview on goal # before building or sending
   ...or reply in plain words to adjust, answer questions, "look again", or "break goal N down".
 ```
 
 ## On the user's reply
 
-- **`go`** -> print `Frame locked.` and start work. Track active goals in the agent's own task checklist and flag scope drift before expanding.
+- **`go`** -> print `Frame locked.` and start work without the optional interview. Keep all separate authorization and review requirements. Track active goals in the agent's own task checklist and flag scope drift before expanding.
 - **Plain words (default path)** -> update only the changed part (apply corrections, re-scan on "look again", expand tasks on "break goal N down", or merge a new mid-session dump with `(new)` tags). If the user also says `go`, lock and start.
-- **`grill <#>`** -> run a short **Round 0** before the design interview on new products, offers, greenfield systems, strategy, architecture, or one-way doors (at most once per subject per session; skip on narrow edits or pure visual taste calls, or when the user says `"skip Round 0"`):
-  1. Check local sources only (codebase, configs, notes, transcripts — no live market research; flag unverified market claims and name the check that settles them).
-  2. **Premise test:** state the underlying outcome in one verb-first line, cite local evidence (or none found), and give the strongest adversarial case to **Kill**, **Shrink**, or **Reframe**.
-  3. **Altitude fork:** if the premise survives, present one higher-outcome version (plus required access or setup, with zero filler features) side-by-side with the lean version and the Kill or Shrink/Reframe paths.
-  4. **Practitioner bar and external proof:** name 1 to 2 raw inputs, methods, or domain standards a top practitioner checks first, plus 1 external verification check outside the agent's judgment. Omit outside-field techniques on code, automation, and ops builds; on strategy, product, or positioning goals only, you may add at most 1 concrete technique from 1 outside field.
-  5. Ask one explicit fork question (**Kill**, **Shrink/Reframe**, **Lean**, or **Higher-altitude**, recommended option first) and wait. `Kill` recaps why and drops the goal; `Shrink` restates the smaller scope and opens Round 1; `Reframe` restates the outcome and runs the altitude fork once.
-  After Round 0 locks the direction, interview the user in frontier rounds of independent decisions (each with a recommended answer and one-line why) until nothing is silently assumed. For a goal that moves money, sends outbound, writes client data, or changes pricing, also send the locked plan to an independent reviewer before work starts.
+- **`grill <#>`** -> interview on that goal only. Use an available question tool or numbered text. Do not build or send anything during the interview.
+
+## Round 0 — Test the premise before design
+
+Run once per subject per session for a new product, offer, greenfield system, strategy, positioning, architecture or one-way door. Count a caller's Round 0. Skip for pure visual taste and narrow changes to approved systems unless the action is a one-way door. Explicit “challenge the premise” runs it on any task, even again. “Skip Round 0” goes to Round 1. On every skip include one external verification question in the interview.
+
+Check only relevant local evidence (code, configuration, notes, transcripts or work history). Cite the source or say none was available. Keep unrelated projects out. Do no market research during the interview. Mark unsupported demand, market or pricing claims unverified and name the smallest check that could settle them.
+
+Use this compact format before the question. Write the status, then one line per item. Stay under 15 lines including blank lines. Omit headings and repeated explanations. Put the alternatives in the question.
+
+1. **Premise.** Start with a verb and name the outcome. Identify the assumption most likely to invalidate the proposal. Use the strongest contrary evidence. If the premise fails, recommend stopping or changing direction. If evidence is missing, recommend the smallest check before a build.
+2. **Ambition.** If the premise survives, compare the requested lean approach with one higher outcome. Explain what improves the result and which data, access or setup it needs. Drop features that do not change the outcome.
+3. **Practitioner check.** Name one or two raw inputs, methods or standards and how they affect the decision. Give one observable test against the current baseline, including the result that would reverse the recommendation. If the baseline is unknown, say how to measure it. Label unsupported thresholds as proposals. Only strategy, product or positioning work may use one relevant outside-field technique. Omit it for code, automation and operations.
+
+Ask one direction question with two to four credible options. Defer questions about targets, timing and design to Round 1. The direction question is the only question in this turn. Recommend one first and give the reason. Never combine exits. If all five apply, offer the four most useful and accept the fifth in free text. Wait for a choice. A number selects only the option shown.
+
+- **Kill** drops this goal. Return to the caller without a plan, review or build for it.
+- **Shrink** restates the smaller scope and opens Round 1 there.
+- **Reframe** restates the outcome and asks the direction question once more for that outcome. Do not repeat Round 0.
+- **Lean** or **Higher** opens Round 1 on the selected approach. Carry the practitioner check into either choice.
+
+## Round 1 and later
+
+Ask independent decisions together unless the user or tool requires one at a time. Give each question a recommendation and a reason. Wait for answers before asking dependent questions. Challenge choices that weaken the outcome or test. Reopen a decision if evidence contradicts it.
+
+Check for unresolved scope, users, failures, constraints, rollout and verification. Recap decisions and the agreed test. Wait for confirmation, then return to the frame. Confirmation alone does not authorize execution. For money, outbound, client data or pricing, obtain independent review of the locked plan before work starts.
 
 ## Changelog
 
+- **2026-12-11** — Separate the interview exits, test assumptions against a baseline and show when `go` skips the interview.
 - **2026-12-11**: Added Gate trigger 3 so concrete standalone net-new products, offers, and greenfield systems mirror and Flag `grill` even as a single task (while keeping edits and feature additions on existing repos in Skip; added Example 6 and Anti-example 5). Upgraded `grill <#>` with a conditional three-part Round 0 (local-evidence premise test, altitude fork with Kill/Shrink/Reframe/Lean/Higher-altitude exits, practitioner standards, and external verification). On 96 held-out and case calls across Claude Code, Codex, and Antigravity: 21/21 multi-topic mirrors, 0/42 false mirrors on skip prompts, 12/12 high-stakes `grill` catches, 3/3 on a generalized standalone greenfield case, and 3/3 skipping a `"build a new"` feature addition on an existing dashboard.
 
 - **2026-12-09**: Added conditional `SME:` lines that name the expert term behind casual wording (at most one per goal, 1 to 2 per frame), and route a word with two technical meanings to `Open questions` with both options. An open question about what a tool or plan the user already has could do now gets a direct answer, not a frame. Rule 5 now points to the Gate's one-way-door list instead of keeping a shorter copy.

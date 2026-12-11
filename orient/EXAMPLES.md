@@ -61,7 +61,7 @@ Goals (1 to 3)
 Flag
   - #1: one-way door (live public publication with client revenue numbers cannot be recalled) -> recommend `grill 1`
 
-  go      -> lock this frame and start
+  go      -> lock this frame and start without the interview
   grill 1 -> interview on goal 1 before publishing
   ...or reply in plain words to adjust, "look again", or "break goal N down".
 ```
@@ -89,7 +89,7 @@ Open questions
 Flag
   - #1: design-shaped (navigation layout, chart style, and visual system all unmade) -> recommend `grill 1`
 
-  go      -> lock this frame and start
+  go      -> lock this frame and start without the interview
   grill 1 -> interview on goal 1 before building
   ...or reply in plain words to adjust, answer questions, "look again", or "break goal N down".
 ```
@@ -159,7 +159,7 @@ Goals (1 to 3)
 Flag
   - #1: net-new build ("brand-new standalone outbound readiness calculator microsite from scratch") -> recommend `grill 1`
 
-  go      -> lock this frame and start
+  go      -> lock this frame and start without the interview
   grill 1 -> interview on goal 1 before building
   ...or reply in plain words to adjust, answer questions, "look again", or "break goal N down".
 ```
