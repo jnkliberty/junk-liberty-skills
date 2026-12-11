@@ -144,6 +144,30 @@ _(Goal 1 closes a real terminology gap with the failure mode it prevents; Goal 2
 
 ---
 
+## Example 6 - single-task concrete net-new product or tool -> `Flag` + `grill`
+
+**User (voice):**
+
+> hey i want to build a brand-new standalone outbound readiness calculator microsite from scratch where visitors paste their domain and get a cold email score
+
+**orient:**
+
+```
+Goals (1 to 3)
+  1. Outbound readiness calculator - build a standalone microsite tool that scores a visitor's domain for cold email readiness
+
+Flag
+  - #1: net-new build ("brand-new standalone outbound readiness calculator microsite from scratch") -> recommend `grill 1`
+
+  go      -> lock this frame and start
+  grill 1 -> interview on goal 1 before building
+  ...or reply in plain words to adjust, answer questions, "look again", or "break goal N down".
+```
+
+_(Concrete single-task net-new standalone product/tool pitches mirror and Flag `grill` so Round 0 tests the premise and practitioner bar before code starts; edits or single-feature additions to an existing site or repo stay in Skip, see Anti-example 5.)_
+
+---
+
 ## Anti-example 1 - single scoped UI audit with filler naming 2 skills -> DO NOT orient
 
 **User (voice):**
@@ -194,3 +218,13 @@ Or:
 > ```
 
 **orient:** _(does not fire)_ - Single error diagnosis or teammate report, not a work-setup dump. Answer directly.
+
+---
+
+## Anti-example 5 - "new" feature added to an existing page or repo -> DO NOT orient
+
+**User (voice):**
+
+> hey can you build a new pricing calculator section on our existing pricing page using our current tier table?
+
+**orient:** _(does not fire)_ - Adding one new section or feature to an existing page/repo stays in Skip even when worded with "build a new". Trigger 3 applies only to standalone net-new products, offers, or greenfield systems.

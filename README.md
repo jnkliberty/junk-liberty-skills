@@ -69,13 +69,13 @@ Open questions
 
 The menu is one word: `go`. Plain words do the rest: corrections, "look again," and "break goal N down" work without special syntax. Most real replies were free text anyway.
 
-`grill <#>` appears only when a goal is a one-way door done now (a live send, money, secrets, going public, a binding commitment) or a design-shaped build with several unmade design decisions. Then the agent interviews you on that goal before it builds or sends anything.
+`grill <#>` appears only when a goal is a one-way door done now (a live send, money, secrets, going public, a binding commitment), a design-shaped build with several unmade design decisions, or a concrete standalone net-new product, offer, or greenfield system. Before opening design questions on new or high-stakes ideas, `grill <#>` runs a short Round 0: it checks local files (never market research), states the verb-first outcome and the strongest case to kill or shrink the idea, puts a higher-outcome version beside the lean version as an explicit choice, names 1 to 2 practitioner standards, and locks an external verification check. Then it interviews you in rounds until open decisions are settled.
 
 ### What's actually inside
 
 The skill runs in two stages.
 
-**Gate: mirror or skip.** Most messages should not get a frame. `orient` skips a single scoped task (even a long, rambling one), a bug fix, a how-to question, a question about what a tool you already have could do, a pasted log, agent-to-agent traffic, and ordinary mid-session replies. It mirrors on a multi-goal dump, a mid-session pivot to new work, an explicit `/orient`, shapeless ideation, or a one-way door, even when the one-way door is the only task.
+**Gate: mirror or skip.** Most messages should not get a frame. `orient` skips a single scoped task (even a long, rambling one), a bug fix, an edit or feature addition to an existing repo, a how-to question, a question about what a tool you already have could do, a pasted log, agent-to-agent traffic, and ordinary mid-session replies. It mirrors on a multi-goal dump, a mid-session pivot to new work, an explicit `/orient`, shapeless ideation, a concrete standalone net-new product or greenfield build, or a one-way door, even when the one-way door or greenfield build is the only task.
 
 **Frame: parse, render, stop.** The parse rules do the work:
 
@@ -87,7 +87,7 @@ The skill runs in two stages.
 - **Expert terms, only where they help.** When you describe a known concept in casual words ("wait a little longer each retry"), the goal keeps your words and gets one `SME:` line with the real term ("exponential backoff"). A word with two technical meanings ("merge") becomes an open question with both options.
 - **Shapeless ideas get a conversation, not a plan.** If you don't know yet whether the idea is a product or a lead magnet, the frame says `(unclear)` and offers to talk it through.
 
-I tested the rules on 25 held-out prompts, 84 runs across Claude Code, Codex, and Antigravity. False triggers on prompts that should skip fell from 10 of 42 to 1 of 42, and it caught every prompt that should mirror.
+I tested the rules on 25 held-out prompts plus 7 boundary cases (96 runs across Claude Code, Codex, and Antigravity). False triggers on prompts that should skip fell from 10 of 42 to 0 of 42, it caught 21 of 21 multi-topic dumps and 12 of 12 high-stakes `grill` cases, and it passed 3 of 3 on both a standalone greenfield build and a `"build a new"` feature addition on an existing dashboard.
 
 ### What's in the folder
 
